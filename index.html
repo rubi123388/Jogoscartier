@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Battle Cards Ice Edition</title>
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(to bottom,#021024,#052659,#5483B3);
+color:white;
+text-align:center;
+padding:20px;
+}
+h1{
+font-size:32px;
+margin-bottom:10px;
+text-shadow:0 0 10px cyan;
+}
+.life{
+display:flex;
+justify-content:space-around;
+font-size:22px;
+margin:20px 0;
+}
+.cards{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+max-width:500px;
+margin:auto;
+}
+.card{
+background:rgba(255,255,255,0.1);
+border:1px solid cyan;
+border-radius:20px;
+padding:20px;
+box-shadow:0 0 15px rgba(0,255,255,0.3);
+cursor:pointer;
+transition:0.3s;
+}
+.card:hover{
+transform:scale(1.05);
+}
+button{
+margin-top:20px;
+padding:15px 30px;
+border:none;
+border-radius:20px;
+background:cyan;
+font-size:20px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>❄️ Battle Cards Ice Edition ❄️</h1>
+
+<div class="life">
+<div id="playerLife">❤️ Você: 30</div>
+<div id="cpuLife">🤖 CPU: 30</div>
+</div>
+
+<p id="msg">Escolha uma carta para batalhar!</p>
+
+<div class="cards" id="cards"></div>
+
+<script>
+const cartas = [
+{name:'Dragão de Gelo', atk:9, def:7},
+{name:'Mago Cristal', atk:7, def:8},
+{name:'Lobo Ártico', atk:6, def:5},
+{name:'Guardião Azul', atk:8, def:9},
+{name:'Fênix Nevada', atk:10, def:6}
+];
+
+let vidaPlayer = 30;
+let vidaCpu = 30;
+
+function renderCards(){
+const area = document.getElementById('cards');
+area.innerHTML = '';
+cartas.forEach(carta=>{
+const div = document.createElement('div');
+div.className='card';
+div.innerHTML=`<h3>${carta.name}</h3><p>Ataque:${carta.atk}</p><p>Defesa:${carta.def}</p>`;
+div.onclick=()=>batalhar(carta);
+area.appendChild(div);
+});
+}
+
+function batalhar(carta){
+const cpu = cartas[Math.floor(Math.random()*cartas.length)];
+
+if(carta.atk > cpu.def){
+vidaCpu -= (carta.atk - cpu.def);
+document.getElementById('msg').innerHTML = 'Você atacou com '+carta.name+' e feriu '+cpu.name;
+}else{
+vidaPlayer -= (cpu.atk - carta.def +1);
+document.getElementById('msg').innerHTML = 'CPU contra atacou com '+cpu.name;
+}
+
+if(vidaPlayer<0) vidaPlayer=0;
+if(vidaCpu<0) vidaCpu=0;
+
+document.getElementById('playerLife').innerHTML='❤️ Você: '+vidaPlayer;
+document.getElementById('cpuLife').innerHTML='🤖 CPU: '+vidaCpu;
+
+if(vidaPlayer==0){
+alert('💀 Você perdeu!');
+}
+if(vidaCpu==0){
+alert('🏆 Você venceu!');
+}
+}
+
+renderCards();
+</script>
+
+</body>
+</html>
